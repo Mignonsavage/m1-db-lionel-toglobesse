@@ -1,0 +1,21 @@
+# Base de données Oracle (`m1-db`)
+
+Ce dépôt contient les scripts SQL numérotés de création des schémas et des tables Oracle du projet.
+
+## Ordre d'application des migrations
+
+Les scripts doivent être exécutés dans l'ordre numérique, depuis SQL Developer (touche **F5** pour exécuter en script), sur la base `localhost:1521/FREEPDB1` :
+
+| Ordre | Fichier | Connexion SQL Developer | Description |
+|---|---|---|---|
+| 1 | `migrations/000_create_schemas.sql` | `oracle-free-admin` (`system`) | Crée les 3 schémas isolés : `staging`, `integration`, `mart`. |
+| 2 | `migrations/001_staging_meteo_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.meteo_raw` (Open-Meteo). |
+| 3 | `migrations/002_staging_velib_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.velib_raw` (Vélib' Métropole). |
+
+## Vérification d'isolation des schémas
+
+Après application de `002_staging_velib_raw.sql` :
+
+- Depuis `oracle-free-staging` : `SELECT count(*) FROM velib_raw;` → `0` (ou nombre de lignes ingérées)
+- Depuis `oracle-free-admin` : `SELECT count(*) FROM staging.velib_raw;` → `0` (ou nombre de lignes ingérées)
+- Depuis `oracle-free-integration` : `SELECT count(*) FROM staging.velib_raw;` → `ORA-00942: table or view "STAGING"."VELIB_RAW" does not exist`
