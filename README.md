@@ -14,6 +14,7 @@ Les scripts doivent être exécutés dans l'ordre numérique, depuis SQL Develop
 | 4 | `migrations/003_staging_checkpoints.sql` | `oracle-free-staging` (`staging`) | Crée la table `staging.checkpoints` (curseur/watermark par connecteur). |
 | 5 | `migrations/004_staging_github_issues_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.github_issues_raw` (API GitHub paginée). |
 | 6 | `migrations/005_staging_commandes_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.commandes_raw` (extraction incrémentale PostgreSQL). |
+| 7 | `migrations/006_staging_commandes_rejets.sql` | `oracle-free-staging` (`staging`) | Crée la table de rejets `staging.commandes_rejets` (validation avant staging). |
 
 ## Vérification d'isolation des schémas
 
