@@ -15,6 +15,8 @@ Les scripts doivent être exécutés dans l'ordre numérique, depuis SQL Develop
 | 5 | `migrations/004_staging_github_issues_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.github_issues_raw` (API GitHub paginée). |
 | 6 | `migrations/005_staging_commandes_raw.sql` | `oracle-free-staging` (`staging`) | Crée la table brute `staging.commandes_raw` (extraction incrémentale PostgreSQL). |
 | 7 | `migrations/006_staging_commandes_rejets.sql` | `oracle-free-staging` (`staging`) | Crée la table de rejets `staging.commandes_rejets` (validation avant staging). |
+| 8 | `migrations/007_grant_staging_to_integration.sql` | `oracle-free-staging` (`staging`) | Donne à `integration` le droit `SELECT` sur `staging.commandes_raw`. |
+| 9 | `migrations/008_integration_commandes.sql` | `oracle-free-integration` (`integration`) | Crée la table typée `integration.commandes` (clé métier unique `commande_id`). |
 
 ## Vérification d'isolation des schémas
 
